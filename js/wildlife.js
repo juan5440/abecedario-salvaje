@@ -312,10 +312,12 @@
     for (const a of W.animals) {
       if (!a.dangerous) continue;
       const d = Math.hypot(player.x - a.x, player.z - a.z);
-      if (d > 3.6) continue;
+      if (d > 3.6) continue;            // fuera de radio de ataque
       const ang = Math.atan2(a.x - player.x, a.z - player.z);
-      if (Math.abs(AV.angleDelta(player.facing, ang)) > 1.3) continue;
-      a.state = 'flee'; a.timer = 4;
+      if (Math.abs(AV.angleDelta(player.facing, ang)) > 1.3) continue; // fuera de ángulo
+      // --- CAMBIO: el animal huye y NO inflige daño ---
+      a.state = 'flee'; a.timer = 4;     // marcha directa alejándose
+      a.cooldown = 3.0;                  // espera antes de volver a atacar
       hits++;
     }
     if (hits) {

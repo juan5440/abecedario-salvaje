@@ -32,7 +32,7 @@
     return {
       health: 100, energy: 100, hunger: 100, thirst: 100,
       level: 1, xp: 0,
-      inventory: { fruit: 1, berry: 0, water: 1, herb: 0, bandage: 0 },
+      inventory: { fruit: 1, berry: 0, water: 1, herb: 0, bandage: 0, wood: 3 },
       stats: {
         resources: 0, sprintMeters: 0, letters: 0, evades: 0, dodges: 0,
         attacks: 0, jumps: 0, hitsTaken: 0, animalsRepelled: 0, words: 0, deaths: 0
@@ -155,11 +155,11 @@
   // Recursos del entorno
   // ------------------------------------------------------------------
   const RESOURCE_DEFS = [
-    { type: 'fruit', label: 'Frutos del bosque', emoji: '🍎', count: 80, color: 0xe66b3a, respawn: 95 },
-    { type: 'berry', label: 'Bayas silvestres', emoji: '🫐', count: 90, color: 0x7a5ab5, respawn: 85 },
-    { type: 'herb', label: 'Hierba medicinal', emoji: '🌿', count: 95, color: 0x7dd67a, respawn: 110 },
-    { type: 'water', label: 'Manantial', emoji: '💧', count: 42, color: 0x6ec8e0, respawn: 50 },
-    { type: 'wood', label: 'Leña seca', emoji: '🪵', count: 110, color: 0x7c5735, respawn: 100 }
+    { type: 'fruit', label: 'Frutos del bosque', emoji: '🍎', count: 100, color: 0xe66b3a, respawn: 95 },
+    { type: 'berry', label: 'Bayas silvestres', emoji: '🫐', count: 110, color: 0x7a5ab5, respawn: 85 },
+    { type: 'herb', label: 'Hierba medicinal', emoji: '🌿', count: 130, color: 0x7dd67a, respawn: 110 },
+    { type: 'water', label: 'Manantial', emoji: '💧', count: 50, color: 0x6ec8e0, respawn: 50 },
+    { type: 'wood', label: 'Leña seca', emoji: '🪵', count: 150, color: 0x7c5735, respawn: 100 }
   ];
 
   function makeResourceMesh(def, x, y, z, rng) {

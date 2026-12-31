@@ -3,6 +3,10 @@
 Todas las versiones siguen [Versionado Semántico](docs/07-VERSIONADO.md) (`MAJOR.MINOR.PATCH`).
 El número actual está en `VERSION` y en `js/version.js`.
 
+## [1.2.1] - 2026-12-31
+### Cambios
+- M�s recursos, animales que huyen al atacar y ajustes de inventario
+
 ## [No publicado]
 - Cambio de licencia a **Apache License 2.0 + término adicional no comercial** (`LICENSE`, `NOTICE`): uso personal/educativo permitido, uso comercial prohibido.
 - Plantilla para próximas mejoras.
@@ -33,3 +37,4 @@ El número actual está en `VERSION` y en `js/version.js`.
 ## [1.0.0] — 2026-12-27 · *Entrega inicial*
 ### Añadido
 - Valle 3D procedural con río, puentes y campamento; 27 letras A–Z + Ñ con santuarios, lecciones, pronunciación, retos del búho, diario, mapa, minimapa, audio procedural, guardado local, controles táctiles y PWA instalable.
+

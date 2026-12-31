@@ -1,6 +1,6 @@
 {
   "name": "abecedario-salvaje",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Juego educativo 3D de mundo abierto para encontrar y aprender las 27 letras del abecedario español. PWA para teléfonos y tabletas Android.",
   "private": true,
   "scripts": {
