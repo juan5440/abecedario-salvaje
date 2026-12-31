@@ -3,7 +3,7 @@
 Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
 (A–Z + Ñ) para **teléfonos y tabletas Android** y navegador (PWA offline).
 
-**Versión actual:** `1.2.0` · *Expedición del Valle Ampliado* · 31/12/2026
+**Versión actual:** `1.2.0` · *Expedición del Valle Ampliado* · 31/12/2026 · [![Licencia: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -37,5 +37,10 @@ Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
 ## Herramientas de desarrollo
 `tools/generate-icons.js` · `tools/build-apk.ps1` · `tools/release.ps1` · `tools/run-tests.ps1` — ver [tools/README.md](tools/README.md).
 
-## Licencia y recursos
-Proyecto propio con geometría, texturas, audio y arte generados proceduralmente; sin assets de terceros protegidos. Terceros de uso abierto: Three.js (`vendor/three.min.js`), tipografías Cinzel y Nunito Sans (`assets/fonts/`).
+## Licencia
+Este proyecto se distribuye bajo la **[Licencia MIT](LICENSE)** (Copyright © 2026 Juan Gabriel Soto / juan5440): puedes usar, copiar, modificar, fusionar, publicar y distribuir el juego, incluso con fines comerciales, manteniendo el aviso de licencia.
+
+Código, geometría, texturas, audio e iconos propios generados proceduralmente.
+Componentes de terceros con sus propias licencias de código abierto:
+- **Three.js** (`vendor/three.min.js`) — MIT License.
+- **Cinzel** y **Nunito Sans** (`assets/fonts/`) — SIL Open Font License 1.1.
