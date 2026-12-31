@@ -8,5 +8,5 @@
     "serve": "node serve.js"
   },
   "keywords": ["abecedario", "juego", "educativo", "pwa", "android", "threejs", "mundo-abierto"],
-  "license": "MIT"
+  "license": "Apache-2.0-NC"
 }
