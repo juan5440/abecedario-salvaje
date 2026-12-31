@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Abecedario Salvaje · La expedición de las 27 letras</title>
+  <meta name="description" content="Aventura educativa 3D de mundo abierto: explora un valle natural, encuentra las 27 letras del abecedario español y aprende una palabra nueva en cada santuario.">
+  <meta name="theme-color" content="#10241a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Abecedario Salvaje">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/gameplay.css">
+  <link rel="stylesheet" href="css/gameplay.css">
+</head>
+<body class="is-loading">
+  <div id="app">
+    <!-- Escena 3D -->
+    <div id="game-root" aria-label="Escena del valle de las letras"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- HUD de exploración -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div id="hud-top">
+        <div id="mission-card">
+          <div id="mission-letter" class="mission-letter">A</div>
+          <div class="mission-text">
+            <span class="eyebrow" id="mission-eyebrow">MISIÓN ACTUAL</span>
+            <div id="mission-title">Encuentra la letra A</div>
+            <div id="mission-sub"><span id="mission-site">Prado del Alba</span><span class="sep">·</span><span id="mission-distance">35 m</span></div>
+          </div>
+          <div class="mission-progress">
+            <span id="mission-count">0/27</span>
+            <div class="progress-track"><div id="mission-bar"></div></div>
+          </div>
+        </div>
+
+        <div id="hud-top-right">
+          <div class="top-right-row">
+            <div id="points-chip" title="Puntos de exploración"><span class="star">✦</span><span id="points-value">0</span></div>
+            <button id="btn-pause" class="icon-btn" aria-label="Pausa y ajustes" title="Pausa (Esc)">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+            </button>
+          </div>
+          <button id="minimap-btn" class="minimap-btn" aria-label="Abrir el mapa del valle" title="Abrir mapa (M)">
+            <canvas id="minimap" width="288" height="288"></canvas>
+            <span id="minimap-n" aria-hidden="true">N</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="zone-banner" class="zone-banner" aria-live="polite">
+        <span class="eyebrow" id="zone-kicker">SANTUARIO</span>
+        <strong id="zone-name">Prado del Alba</strong>
+      </div>
+
+      <div id="interaction-hint" class="interaction-hint hidden" aria-live="polite">
+        <span class="key" id="interaction-key">E</span>
+        <span id="interaction-text">Recoger la letra A</span>
+      </div>
+
+      <div id="joystick" aria-label="Joystick para caminar">
+        <div class="joystick-arrows" aria-hidden="true">
+          <span class="ja up"></span><span class="ja right"></span><span class="ja down"></span><span class="ja left"></span>
+        </div>
+        <div id="joystick-ring"></div>
+        <div id="joystick-knob"></div>
+      </div>
+
+      <div id="actions">
+        <div class="actions-small">
+          <button id="btn-journal" class="round-btn" aria-label="Abrir mi diario de letras" title="Diario (C)">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 20a2.5 2.5 0 0 1 2.5-2.5H20V21H6.5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg>
+            <span>Diario</span>
+          </button>
+          <button id="btn-map" class="round-btn" aria-label="Abrir el mapa" title="Mapa (M)">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+            <span>Mapa</span>
+          </button>
+          <button id="btn-sprint" class="round-btn" aria-label="Correr mientras mantienes pulsado" title="Correr (Shift)">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5.5 13.5H11l-1 8 8.5-11.5H12z"/></svg>
+            <span>Correr</span>
+          </button>
+        </div>
+        <button id="btn-interact" class="interact-btn" aria-label="Recoger la letra" title="Interactuar (E)">
+          <span class="interact-glow" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.6 4.9 2.6 7 7.5 8.5-4.9 1.5-6.9 3.6-7.5 8.5-.6-4.9-2.6-7-7.5-8.5 4.9-1.5 6.9-3.6 7.5-8.5z"/><circle cx="19" cy="18.5" r="2.1"/></svg>
+          <span id="interact-label">Recoger</span>
+        </button>
+      </div>
+
+      <div id="desktop-hints">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas: caminar</span>
+        <span><kbd>Shift</kbd>: correr</span>
+        <span><kbd>E</kbd>: recoger</span>
+        <span><kbd>M</kbd>: mapa</span>
+        <span><kbd>C</kbd>: agacharse</span>
+        <span><kbd>Espacio</kbd>: saltar</span>
+        <span><kbd>Q</kbd>: esquivar</span>
+        <span><kbd>F</kbd>: defenderse</span>
+        <span><kbd>I</kbd>: mochila</span>
+        <span><kbd>J</kbd>: diario</span>
+        <span><kbd>L</kbd>: misiones</span>
+        <span><kbd>T</kbd>: antorcha</span>
+        <span><kbd>G</kbd>: fogata</span>
+        <span><kbd>H</kbd>: dormir</span>
+        <span>Arrastra el ratón para mirar</span>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Pantalla de carga -->
+    <div id="loading-screen" class="screen loading-screen">
+      <div class="loading-inner">
+        <div class="seal" aria-hidden="true"><span>A</span></div>
+        <p class="kicker">RESERVA NATURAL · VALLE DE LAS 27 LETRAS</p>
+        <h1 class="title">ABECEDARIO <span>SALVAJE</span></h1>
+        <p class="loading-sub">Preparando la expedición…</p>
+        <div class="loading-bar" role="progressbar" aria-label="Cargando el juego"><div id="loading-fill"></div></div>
+        <p id="loading-label">Levantando el valle…</p>
+        <p class="loading-tip">Cada santuario guarda una letra. Sigue el haz de luz dorada.</p>
+        <p class="loading-version" id="loading-version">v1.2.0</p>
+      </div>
+    </div>
+
+    <!-- Menú principal -->
+    <div id="menu-screen" class="screen menu-screen hidden">
+      <div class="menu-shade" aria-hidden="true"></div>
+      <div class="menu-content">
+        <p class="menu-topline"><span class="line"></span>RESERVA NATURAL · VALLE DE LAS 27 LETRAS<span class="line"></span></p>
+        <h1 class="title menu-title">ABECEDARIO <span>SALVAJE</span></h1>
+        <p class="menu-tagline">Una expedición de mundo abierto para encontrar las 27 letras del español y aprender una palabra nueva en cada paso.</p>
+        <div class="menu-buttons">
+          <button id="btn-continue" class="btn btn-primary hidden">
+            <span class="btn-main">Continuar expedición</span>
+            <small id="continue-label">12 de 27 letras</small>
+          </button>
+          <button id="btn-new" class="btn btn-primary">
+            <span class="btn-main" id="btn-new-label">Comenzar expedición</span>
+            <small id="btn-new-sub">Nueva partida</small>
+          </button>
+          <div class="menu-row">
+            <button id="btn-howto" class="btn btn-ghost">Cómo se juega</button>
+            <button id="btn-install-menu" class="btn btn-ghost hidden">Instalar app</button>
+          </div>
+          <div class="menu-row">
+            <a id="btn-download-apk" class="btn btn-ghost btn-download" href="./AbecedarioSalvaje.apk" download="AbecedarioSalvaje.apk">
+              <img src="assets/icons/download-24.png" width="20" height="20" alt="" aria-hidden="true" />
+              <span>Descargar APK (móvil/tableta)</span>
+            </a>
+            <a id="btn-manual" class="btn btn-ghost" href="./README.md" target="_blank" rel="noopener">Documentación</a>
+          </div>
+        </div>
+        <ul class="menu-features">
+          <li><i>✦</i> 27 santuarios por descubrir</li>
+          <li><i>✦</i> Retos del Búho cada 5 letras</li>
+          <li><i>✦</i> Voz, pronunciación y palabras</li>
+          <li><i>✦</i> Se guarda y funciona sin conexión</li>
+        </ul>
+      </div>
+      <p class="menu-foot">Hecho para explorar en teléfono y tableta · El progreso se guarda automáticamente · <span id="menu-version">v1.2.0</span></p>
+    </div>
+
+    <!-- Modales -->
+    <div id="modal-root" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-label="Panel del juego">
+      <div id="modal-backdrop"></div>
+      <div id="modal" class="modal-card"></div>
+    </div>
+
+    <!-- Error fatal -->
+    <div id="fatal" class="screen fatal hidden">
+      <div class="fatal-card">
+        <h2>No se pudo iniciar la aventura</h2>
+        <p id="fatal-text">Tu navegador necesita WebGL para mostrar el valle. Prueba con Chrome actualizado en Android o en tu computadora.</p>
+        <button class="btn btn-primary" onclick="location.reload()">Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/gameplay.js"></script>
+  <script src="js/atmosphere.js"></script>
+  <script src="js/wildlife.js"></script>
+  <script src="js/gameplay.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

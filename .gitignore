@@ -1,0 +1,18 @@
+# Compilación intermedia de Android (se regenera con tools/build-apk.ps1)
+android-app/build/
+android-app/assets/
+
+# Dependencias / Node
+node_modules/
+
+# logs y temporales
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+
+# El APK se distribuye en GitHub Releases (ver docs/08-GITHUB.md).
+# Si quieres que GitHub Pages lo sirva directamente, comenta la línea siguiente:
+AbecedarioSalvaje.apk
+
+*.idsig

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="24%" r="92%">
+      <stop offset="0" stop-color="#2d5c40"/>
+      <stop offset="0.55" stop-color="#123222"/>
+      <stop offset="1" stop-color="#07160f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4cf"/>
+      <stop offset="0.42" stop-color="#ffd066"/>
+      <stop offset="1" stop-color="#dc9227"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8dc"/>
+      <stop offset="0.55" stop-color="#ffd571"/>
+      <stop offset="1" stop-color="#e9a231"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="rgba(255,214,120,0.32)" stroke-width="5"/>
+  <!-- Brújula / rosa de los vientos -->
+  <g transform="translate(256 256)">
+    <circle r="201" fill="none" stroke="rgba(255,220,150,0.28)" stroke-width="4" stroke-dasharray="7 13"/>
+    <circle r="176" fill="rgba(7,20,13,0.5)" stroke="url(#gold)" stroke-width="11"/>
+    <circle r="154" fill="none" stroke="rgba(255,226,160,0.26)" stroke-width="3"/>
+    <!-- Marcas cardinales -->
+    <path d="M0 -219 L13 -193 L-13 -193 Z" fill="#ffc85c"/>
+    <path d="M0 219 L13 193 L-13 193 Z" fill="#ffc85c"/>
+    <path d="M-219 0 L-193 -13 L-193 13 Z" fill="#ffc85c"/>
+    <path d="M219 0 L193 -13 L193 13 Z" fill="#ffc85c"/>
+    <!-- Hojas decorativas -->
+    <path d="M-122 102 C-150 92 -168 64 -168 34 C-140 40 -116 64 -112 96 Z" fill="#6fae66" opacity="0.9"/>
+    <path d="M122 102 C150 92 168 64 168 34 C140 40 116 64 112 96 Z" fill="#6fae66" opacity="0.9"/>
+    <path d="M-130 -92 C-154 -76 -164 -48 -160 -22 C-136 -34 -120 -58 -118 -84 Z" fill="#8bc673" opacity="0.75"/>
+    <path d="M130 -92 C154 -76 164 -48 160 -22 C136 -34 120 -58 118 -84 Z" fill="#8bc673" opacity="0.75"/>
+    <!-- Letra A -->
+    <text x="0" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="275" fill="rgba(0,0,0,0.36)" transform="translate(5 9)">A</text>
+    <text x="0" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="275" fill="url(#letter)" stroke="rgba(90,44,6,0.55)" stroke-width="4" paint-order="stroke" filter="url(#glow)">A</text>
+    <!-- Destellos -->
+    <path d="M118 -112 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 z" fill="#fff0c2"/>
+    <path d="M-108 -128 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 z" fill="#ffe4a8"/>
+    <circle cx="-128" cy="126" r="6" fill="#ffd571"/>
+    <circle cx="133" cy="126" r="5" fill="#ffd571"/>
+  </g>
+  <!-- Banda inferior -->
+  <rect x="148" y="438" width="216" height="40" rx="20" fill="rgba(7,19,12,0.86)" stroke="rgba(255,214,120,0.5)" stroke-width="2.5"/>
+  <text x="256" y="466" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="23" letter-spacing="5" fill="#ffe1a1">27 LETRAS</text>
+</svg>

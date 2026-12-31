@@ -1,0 +1,143 @@
+/* ============================================================
+   ABECEDARIO SALVAJE · Jugabilidad ampliada
+   HUD de supervivencia, acciones y paneles de inventario/misiones.
+   ============================================================ */
+#survival-hud {
+  position: fixed;
+  left: 18px;
+  top: 132px;
+  z-index: 20;
+  width: 196px;
+  padding: 11px 13px;
+  background: rgba(8, 20, 14, 0.78);
+  border: 1px solid rgba(231, 198, 132, 0.28);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  color: #f5ebd6;
+  font: 500 12px/1.2 'Nunito Sans', system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  pointer-events: auto;
+}
+#survival-hud.hidden { display: none; }
+.surv-sky {
+  font: 700 12px/1 'Nunito Sans', system-ui, sans-serif;
+  color: #ffdf91; margin-bottom: 6px; letter-spacing: 0.04em;
+}
+.surv-sky.is-night { color: #a9c8ff; }
+.surv-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.surv-level {
+  font: 700 11px/1 'Cinzel', Georgia, serif;
+  letter-spacing: 0.07em;
+  color: #f2cf83;
+}
+.surv-xp {
+  flex: 1; height: 5px; margin: 0 8px;
+  background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden;
+}
+.surv-xp > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #e9a94f, #ffdf91); transition: width .25s; }
+.surv-bars { display: grid; gap: 5px; }
+.surv-row { display: flex; align-items: center; gap: 7px; }
+.surv-row > span:first-child { width: 44px; font-size: 11px; color: #d8cfb8; }
+.surv-track { flex: 1; height: 7px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+.surv-track > i { display: block; height: 100%; border-radius: 4px; transition: width .2s; }
+.surv-hp > i { background: linear-gradient(90deg, #c94f42, #ef7d67); }
+.surv-en > i { background: linear-gradient(90deg, #4c9dc4, #83d0e8); }
+.surv-hu > i { background: linear-gradient(90deg, #c58b3c, #f0be66); }
+.surv-th > i { background: linear-gradient(90deg, #3b8fa1, #7fd3dc); }
+.surv-row b { width: 26px; text-align: right; font-size: 10px; font-weight: 700; color: #f0e5cf; }
+.surv-foot { display: flex; gap: 6px; margin-top: 9px; }
+.surv-btn {
+  flex: 1; padding: 6px 4px; border: 1px solid rgba(231,198,132,0.34);
+  border-radius: 8px; background: rgba(255,226,168,0.1); color: #f6e7c8;
+  font: 700 11px/1.1 'Nunito Sans', system-ui, sans-serif; cursor: pointer;
+}
+.surv-btn:hover, .surv-btn:active { background: rgba(255,226,168,0.22); }
+
+#action-buttons {
+  position: fixed;
+  right: 18px;
+  bottom: 300px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+#action-buttons.hidden { display: none; }
+.act-btn {
+  width: 54px; height: 54px; border-radius: 50%;
+  border: 1px solid rgba(231,198,132,0.4);
+  background: rgba(8, 20, 14, 0.76);
+  color: #f6e7c8;
+  font: 700 10px/1 'Nunito Sans', system-ui, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; cursor: pointer; backdrop-filter: blur(6px);
+}
+.act-btn .ico { font-size: 17px; line-height: 1; }
+.act-btn.active { background: rgba(240, 190, 100, 0.35); border-color: #ffdf91; }
+.act-btn:disabled { opacity: 0.42; cursor: default; }
+
+#gameplay-overlay {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 12, 8, 0.72); backdrop-filter: blur(5px);
+  padding: 16px;
+}
+#gameplay-overlay.hidden { display: none; }
+.gp-card {
+  width: min(680px, 100%); max-height: min(86vh, 760px);
+  overflow: auto; background: linear-gradient(160deg, #12261a, #0c1a12);
+  border: 1px solid rgba(231,198,132,0.38); border-radius: 18px;
+  padding: 22px 24px; color: #f5ebd6;
+  font: 500 14px/1.45 'Nunito Sans', system-ui, sans-serif;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+}
+.gp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.gp-head h2 { margin: 0; font: 700 22px/1.2 'Cinzel', Georgia, serif; color: #f6d58f; }
+.gp-close { border: 1px solid rgba(231,198,132,0.35); border-radius: 9px; background: rgba(255,255,255,0.06); color: #f5ebd6; padding: 6px 12px; cursor: pointer; }
+.gp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.gp-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 11px;
+}
+.gp-item .emoji { font-size: 26px; }
+.gp-item .info { flex: 1; }
+.gp-item strong { display: block; font-size: 13px; }
+.gp-item small { display: block; color: #c7bca5; font-size: 11px; }
+.gp-use { border: 1px solid rgba(231,198,132,0.45); border-radius: 8px; background: rgba(240,190,100,0.16); color: #f9e6bd; padding: 5px 9px; cursor: pointer; font-weight: 700; font-size: 12px; }
+.gp-use:disabled { opacity: 0.35; cursor: default; }
+.gp-note { margin-top: 14px; color: #c7bca5; font-size: 12px; }
+.gp-mission { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); margin-bottom: 8px; }
+.gp-mission.done { border-color: rgba(143, 208, 130, 0.5); background: rgba(143, 208, 130, 0.09); }
+.gp-mission strong { color: #f6d58f; }
+.gp-mission small { display: block; color: #c7bca5; }
+.gp-word-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+.gp-tile {
+  min-width: 38px; height: 42px; padding: 0 8px; border-radius: 9px;
+  border: 1px solid rgba(231,198,132,0.45); background: rgba(240,190,100,0.14);
+  color: #f9e9c8; font: 700 18px/42px 'Cinzel', Georgia, serif; cursor: pointer;
+}
+.gp-tile.used { opacity: 0.3; cursor: default; }
+.gp-word-result { min-height: 26px; font: 700 20px/1.3 'Cinzel', Georgia, serif; color: #ffdf91; }
+.gp-feedback { margin-top: 8px; font-size: 13px; color: #d8e9c4; }
+
+@media (max-width: 700px) {
+  #survival-hud { top: 112px; left: 10px; width: 164px; padding: 8px 9px; }
+  #action-buttons { right: 8px; bottom: 250px; gap: 6px; }
+  .act-btn { width: 46px; height: 46px; }
+  .gp-card { padding: 16px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #action-buttons { bottom: 170px; gap: 4px; }
+  .act-btn { width: 40px; height: 40px; }
+  #survival-hud { top: 84px; padding: 6px 8px; }
+}
+
+/* Botón de descarga y etiquetas de versión */
+.btn-download { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn-download img { width: 20px; height: 20px; image-rendering: auto; }
+.loading-version { margin: 10px 0 0; font: 600 11px/1 'Nunito Sans', system-ui, sans-serif; color: rgba(245,235,214,0.55); letter-spacing: 0.12em; }
+#menu-version, #pause-version { color: #e7c684; font-weight: 700; }

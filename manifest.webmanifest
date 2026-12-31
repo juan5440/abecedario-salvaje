@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Abecedario Salvaje · La expedición de las 27 letras",
+  "short_name": "Abecedario",
+  "description": "Aventura educativa 3D de mundo abierto: encuentra las 27 letras del abecedario español, aprende una palabra y un dato curioso en cada santuario y supera los retos del Búho.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#0a1a12",
+  "theme_color": "#10241a",
+  "categories": ["games", "education"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Abecedario Salvaje · La expedición de las 27 letras
+
+Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
+(A–Z + Ñ) para **teléfonos y tabletas Android** y navegador (PWA offline).
+
+**Versión actual:** `1.2.0` · *Expedición del Valle Ampliado* · 31/12/2026
+
+---
+
+## Inicio rápido
+- **APK en el dispositivo:** copia [`AbecedarioSalvaje.apk`](AbecedarioSalvaje.apk) al móvil o tableta, permite «Instalar aplicaciones desconocidas» y abre *Abecedario Salvaje*. Funciona sin internet.
+- **Desde la web (PWA):** `node serve.js` → `http://localhost:8099/index.html` → menú ⋮ de Chrome → *Instalar aplicación*.
+- **Descarga desde la portada:** botón «Descargar APK (móvil/tableta)» junto a «Documentación».
+
+## Qué incluye
+- **Valle 3D de 1800×1800 m**: relieve, río navegable solo por 3 puentes, montañas infranqueables, 2200 árboles y 417 recursos interactivos.
+- **27 santuarios** separados ≥156 m, cada uno con letra 3D, haz dorado, lección obligatoria, voz y dato curioso.
+- **Supervivencia**: vida, energía, hambre, sed, inventario, fabricación y fogata del campamento.
+- **Acciones**: caminar, correr, saltar, agacharse, esquivar, atacar con machete, recoger y defenderte.
+- **Fauna viva**: 30 animales (16 presas que huyen, 14 depredadores que persiguen y atacan, más peligrosos de noche) y 48 obstáculos naturales.
+- **Día/noche y clima**: 10 min de día + 10 min de noche, luna visible, lluvia breve (~1 min) con transiciones suaves, antorcha, fogata que ahuyenta animales y campamento para dormir.
+- **Progresión**: 6 misiones, XP, niveles, rangos, minijuegos de letras y **modo Maestro del Abecedario** al completar 27/27 (formar palabras por letra esquivando peligros).
+
+## Documentación
+| Guía | Contenido |
+| --- | --- |
+| [01 · Controles](docs/01-CONTROLES.md) | Teclado, táctil, botones y atajos |
+| [02 · Jugabilidad](docs/02-JUGABILIDAD.md) | Sistemas, reglas y progresión detallados |
+| [03 · Arquitectura](docs/03-ARQUITECTURA.md) | Estructura de archivos y flujo de datos |
+| [04 · Instalación](docs/04-INSTALACION.md) | APK, PWA, servidor, compilación y firma |
+| [05 · Herramientas](docs/05-HERRAMIENTAS.md) | Programas, versiones, rutas y comandos |
+| [06 · Pruebas](docs/06-PRUEBAS.md) | Suites de Playwright y verificación |
+| [07 · Versionado](docs/07-VERSIONADO.md) | SemVer, `release.ps1` y checklist de publicación |
+| [08 · Subir a GitHub](docs/08-GITHUB.md) | Paso a paso: repo, commit, etiqueta `v1.2.0` y Release del APK |
+| [Registro de cambios](CHANGELOG.md) | Historial de versiones |
+
+## Herramientas de desarrollo
+`tools/generate-icons.js` · `tools/build-apk.ps1` · `tools/release.ps1` · `tools/run-tests.ps1` — ver [tools/README.md](tools/README.md).
+
+## Licencia y recursos
+Proyecto propio con geometría, texturas, audio y arte generados proceduralmente; sin assets de terceros protegidos. Terceros de uso abierto: Three.js (`vendor/three.min.js`), tipografías Cinzel y Nunito Sans (`assets/fonts/`).
