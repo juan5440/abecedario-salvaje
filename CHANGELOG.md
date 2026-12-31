@@ -4,7 +4,7 @@ Todas las versiones siguen [Versionado Semántico](docs/07-VERSIONADO.md) (`MAJO
 El número actual está en `VERSION` y en `js/version.js`.
 
 ## [No publicado]
-- Proyecto publicado bajo licencia MIT (`LICENSE`).
+- Cambio de licencia a **Apache License 2.0 + término adicional no comercial** (`LICENSE`, `NOTICE`): uso personal/educativo permitido, uso comercial prohibido.
 - Plantilla para próximas mejoras.
 
 ## [1.2.0] — 2026-12-31 · *Expedición del Valle Ampliado*

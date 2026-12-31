@@ -38,9 +38,14 @@ Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
 `tools/generate-icons.js` · `tools/build-apk.ps1` · `tools/release.ps1` · `tools/run-tests.ps1` — ver [tools/README.md](tools/README.md).
 
 ## Licencia
-Este proyecto se distribuye bajo la **[Licencia MIT](LICENSE)** (Copyright © 2026 Juan Gabriel Soto / juan5440): puedes usar, copiar, modificar, fusionar, publicar y distribuir el juego, incluso con fines comerciales, manteniendo el aviso de licencia.
+Este proyecto se distribuye bajo **Apache License 2.0 + término adicional no comercial**  
+([LICENSE](LICENSE) y [NOTICE](NOTICE), amparado en la Sección 7 de Apache 2.0):
+
+- **Permitido:** uso personal, educativo, docente, divulgativo, de investigación y distribución sin fines comerciales, modificar y compartir conservando el aviso de copyright, LICENSE y NOTICE.
+- **Prohibido:** venta, monetización, publicidad, suscripciones o cualquier explotación comercial sin autorización escrita del titular (Copyright © 2026 Juan Gabriel Soto / juan5440).
+- Apache 2.0 por sí sola **sí permite** uso comercial; la restricción adicional se añade explícitamente para este proyecto, por lo que **no es la licencia Apache 2.0 estándar** (identificador: `Apache-2.0-NC`).
 
 Código, geometría, texturas, audio e iconos propios generados proceduralmente.
-Componentes de terceros con sus propias licencias de código abierto:
-- **Three.js** (`vendor/three.min.js`) — MIT License.
-- **Cinzel** y **Nunito Sans** (`assets/fonts/`) — SIL Open Font License 1.1.
+Componentes de terceros conservan sus licencias: **Three.js** (`vendor/three.min.js`, MIT) y **Cinzel / Nunito Sans** (`assets/fonts/`, SIL Open Font License 1.1).
+
+**[![Licencia: Apache-2.0 + No Comercial](https://img.shields.io/badge/License-Apache--2.0--NC-orange.svg)](LICENSE)**
