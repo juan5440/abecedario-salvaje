@@ -56,6 +56,9 @@ En la página del repo → **Releases** → **Draft a new release**:
 2. Activa **Settings → Pages → Build and deployment → Deploy from a branch → main / root**.
 3. El botón `href="./AbecedarioSalvaje.apk"` funcionará tal cual en la URL de Pages.
 
+> **Ya publicado:** `v1.2.0` con `AbecedarioSalvaje.apk` en https://github.com/juan5440/abecedario-salvaje/releases/tag/v1.2.0 y el botón de descarga apuntando al asset.
+> Para futuras versiones puedes automatizar la Release con `powershell -NoProfile -File tools\publish-release.ps1`.
+
 ## 5. Publicar mejoras futuras (flujo recomendado)
 ```powershell
 # 1) Haces los cambios y generas la nueva versión (actualiza VERSION, CHANGELOG y APK)
