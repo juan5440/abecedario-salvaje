@@ -1,6 +1,7 @@
-# Compilación intermedia de Android (se regenera con tools/build-apk.ps1)
+# Compilación intermedia de Android (se regenera con tools/build-apk.ps1 y android-kotlin/build-apk.ps1)
 android-app/build/
 android-app/assets/
+android-kotlin/build/
 
 # Dependencias / Node
 node_modules/
@@ -11,8 +12,8 @@ node_modules/
 Thumbs.db
 *.tmp
 
-# El APK se distribuye en GitHub Releases (ver docs/08-GITHUB.md).
-# Si quieres que GitHub Pages lo sirva directamente, comenta la línea siguiente:
-AbecedarioSalvaje.apk
+# Los APK se distribuyen en GitHub Releases (ver docs/08-GITHUB.md).
+# Si quieres que GitHub Pages los sirva directamente, comenta las líneas siguientes:
+*.apk
 
 *.idsig
