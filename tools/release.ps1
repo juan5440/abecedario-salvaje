@@ -39,12 +39,21 @@ $s = Get-Content $pkg -Raw
 $s = [regex]::Replace($s, '"version": "\d+\.\d+\.\d+"', '"version": "' + $new + '"')
 Set-Content -LiteralPath $pkg -Value $s
 
-# AndroidManifest.xml
+# AndroidManifest.xml (WebView)
 $man = Join-Path $root 'android-app\AndroidManifest.xml'
 $s = Get-Content $man -Raw
 $s = [regex]::Replace($s, 'android:versionCode="\d+"', 'android:versionCode="' + $code + '"')
 $s = [regex]::Replace($s, 'android:versionName="\d+\.\d+\.\d+"', 'android:versionName="' + $new + '"')
 Set-Content -LiteralPath $man -Value $s
+
+# AndroidManifest.xml (Kotlin nativo)
+$manK = Join-Path $root 'android-kotlin\AndroidManifest.xml'
+if (Test-Path $manK) {
+  $s = Get-Content $manK -Raw
+  $s = [regex]::Replace($s, 'android:versionCode="\d+"', 'android:versionCode="' + $code + '"')
+  $s = [regex]::Replace($s, 'android:versionName="\d+\.\d+\.\d+"', 'android:versionName="' + $new + '"')
+  Set-Content -LiteralPath $manK -Value $s
+}
 
 # CHANGELOG.md
 $cl = Join-Path $root 'CHANGELOG.md'

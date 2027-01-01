@@ -4,8 +4,15 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $version = (Get-Content -LiteralPath (Join-Path $root 'VERSION') -Raw).Trim()
 $tag = "v$version"
-$apk = Join-Path $root 'AbecedarioSalvaje.apk'
 $repo = 'juan5440/abecedario-salvaje'
+$versionName = 'Kotlin nativo para Android'
+
+# APKs candidatos: Kotlin (nativo, recomendado para tabletas) y WebView (clásico)
+$apkList = @(
+  @{ File = 'AbecedarioSalvajeKotlin.apk'; Label = 'Kotlin nativo (recomendado: móvil y tableta)' },
+  @{ File = 'AbecedarioSalvaje.apk';        Label = 'WebView (clásico)' }
+) | Where-Object { Test-Path -LiteralPath (Join-Path $root $_.File) }
+if (-not $apkList) { throw 'No hay ningún APK compilado en la raíz del proyecto.' }
 
 $credText = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
 $pass = $null
@@ -20,8 +27,11 @@ try {
 } catch {
   $body = @{
     tag_name = $tag
-    name = "$tag · Expedición del Valle Ampliado"
-    body = "Instalador Android (móviles y tabletas) de Abecedario Salvaje $version.`n`nVer CHANGELOG.md para el detalle completo de mejoras."
+    name = "$tag · $versionName"
+    body = "Instaladores Android de Abecedario Salvaje $version.`n`n" +
+           "- **AbecedarioSalvajeKotlin.apk** — Kotlin nativo sin WebView: recomendado para móviles y tabletas.`n" +
+           "- **AbecedarioSalvaje.apk** — versión WebView clásica (solo teléfonos).`n`n" +
+           "Ver CHANGELOG.md para el detalle completo de mejoras."
     draft = $false
     prerelease = $false
   } | ConvertTo-Json
@@ -30,14 +40,17 @@ try {
   Write-Host "Release creada: $tag"
 }
 
-$existing = $release.assets | Where-Object { $_.name -eq 'AbecedarioSalvaje.apk' }
-if ($existing) {
-  Write-Host 'El APK ya estaba adjunto a la Release.'
-} else {
-  $bytes = [System.IO.File]::ReadAllBytes($apk)
-  $uploadUrl = "https://uploads.github.com/repos/$repo/releases/$($release.id)/assets?name=AbecedarioSalvaje.apk"
-  $asset = Invoke-RestMethod -Method Post -Uri $uploadUrl -Headers $headers `
-    -ContentType 'application/vnd.android.package-archive' -Body $bytes
-  Write-Host "APK subido: $($asset.browser_download_url)"
+foreach ($a in $apkList) {
+  $name = $a.File
+  $existing = $release.assets | Where-Object { $_.name -eq $name }
+  if ($existing) {
+    Write-Host "El APK $name ya estaba adjunto a la Release."
+  } else {
+    $bytes = [System.IO.File]::ReadAllBytes((Join-Path $root $name))
+    $uploadUrl = "https://uploads.github.com/repos/$repo/releases/$($release.id)/assets?name=$name"
+    $asset = Invoke-RestMethod -Method Post -Uri $uploadUrl -Headers $headers `
+      -ContentType 'application/vnd.android.package-archive' -Body $bytes
+    Write-Host "APK subido ($name): $($asset.browser_download_url)"
+  }
 }
 Write-Host "Release: $($release.html_url)"

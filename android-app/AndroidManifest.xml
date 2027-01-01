@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.abecedariosalvaje.game"
-    android:versionCode="102001"
-    android:versionName="1.2.1">
+    android:versionCode="103000"
+    android:versionName="1.3.0">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
 
@@ -36,4 +36,5 @@
         </activity>
     </application>
 </manifest>
+
 

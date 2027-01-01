@@ -3,12 +3,12 @@
 Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
 (A–Z + Ñ) para **teléfonos y tabletas Android** y navegador (PWA offline).
 
-**Versión actual:** `1.2.0` · *Expedición del Valle Ampliado* · 31/12/2026 · [![Licencia: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Versión actual:** `1.3.0` · *Kotlin nativo para Android* · 31/12/2026 · [![Licencia: Apache-2.0-NC](https://img.shields.io/badge/License-Apache--2.0--NC-blue.svg)](LICENSE)
 
 ---
 
 ## Inicio rápido
-- **APK en el dispositivo:** copia [`AbecedarioSalvaje.apk`](AbecedarioSalvaje.apk) al móvil o tableta, permite «Instalar aplicaciones desconocidas» y abre *Abecedario Salvaje*. Funciona sin internet.
+- **APK en el dispositivo:** copia [`AbecedarioSalvajeKotlin.apk`](AbecedarioSalvajeKotlin.apk) (**Kotlin nativo, recomendado para móviles y tabletas**) o [`AbecedarioSalvaje.apk`](AbecedarioSalvaje.apk) (WebView, solo teléfonos) al dispositivo, permite «Instalar aplicaciones desconocidas» y abre *Abecedario Salvaje*. Funcionan sin internet.
 - **Desde la web (PWA):** `node serve.js` → `http://localhost:8099/index.html` → menú ⋮ de Chrome → *Instalar aplicación*.
 - **Descarga desde la portada:** botón «Descargar APK (móvil/tableta)» junto a «Documentación».
 
@@ -35,7 +35,7 @@ Juego 3D de mundo abierto, supervivencia y aprendizaje del abecedario español
 | [Registro de cambios](CHANGELOG.md) | Historial de versiones |
 
 ## Herramientas de desarrollo
-`tools/generate-icons.js` · `tools/build-apk.ps1` · `tools/release.ps1` · `tools/run-tests.ps1` — ver [tools/README.md](tools/README.md).
+`tools/generate-icons.js` · `tools/build-apk.ps1` · `tools/release.ps1` · `tools/run-tests.ps1` · `android-kotlin/build-apk.ps1` (APK Kotlin nativo) — ver [tools/README.md](tools/README.md).
 
 ## Licencia
 Este proyecto se distribuye bajo **Apache License 2.0 + término adicional no comercial**  
